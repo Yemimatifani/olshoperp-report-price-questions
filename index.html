@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Show Price &amp; History Price — Klarifikasi untuk Tim Busdev</title>
+<style>
+:root{
+  --ink:#1c1917; --muted:#57534e; --line:#e7e5e4; --bg:#fafaf9; --card:#fff;
+  --teal:#0f766e; --teal-soft:#ccfbf1; --amber:#b45309; --amber-soft:#fef3c7;
+  --sky:#0369a1; --sky-soft:#e0f2fe; --rose:#be123c; --rose-soft:#ffe4e6;
+  --font:"Segoe UI", ui-sans-serif, system-ui, sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--font)}
+.hero{background:linear-gradient(160deg,#1e3a5f 0%,#0f766e 70%);color:#fff;padding:28px 18px 24px}
+.hero-inner{max-width:820px;margin:0 auto}
+.hero h1{margin:0 0 8px;font-size:1.4rem;line-height:1.25}
+.hero p{margin:0;opacity:.95;max-width:64ch}
+.wrap{max-width:820px;margin:0 auto;padding:18px 16px 80px}
+.note,.okbox,.askbox{border-radius:14px;padding:14px 16px;margin:0 0 16px}
+.note{background:var(--sky-soft);border:1px solid #bae6fd;color:#0c4a6e}
+.okbox{background:var(--teal-soft);border:1px solid #99f6e4}
+.askbox{background:var(--amber-soft);border:1px solid #fde68a;color:#78350f}
+.okbox h2,.note h2,.askbox h2,.section h2{margin:0 0 8px;font-size:1.05rem}
+.okbox ul,.askbox ul{margin:0;padding-left:1.2rem}
+.okbox li,.askbox li{margin:4px 0}
+.section{margin:26px 0 8px}
+.section p{margin:6px 0 0;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
+.card .q{font-weight:700;margin:0 0 8px;font-size:1.02rem}
+.card .why{color:var(--muted);font-size:.95rem;margin:0 0 12px}
+.opts{display:grid;gap:8px}
+.opt{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fafaf9}
+.opt strong{display:block}
+.opt span{color:var(--muted);font-size:.92rem}
+.badge{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;margin:0 6px 8px 0}
+.b-ask{background:var(--amber-soft);color:var(--amber)}
+.b-done{background:var(--teal-soft);color:var(--teal)}
+.b-easy{background:#ecfdf5;color:#047857}
+.b-mid{background:var(--sky-soft);color:var(--sky)}
+.b-hard{background:var(--rose-soft);color:var(--rose)}
+.suggest{margin-top:12px;padding:12px;border-radius:12px;background:#f0fdfa;border:1px dashed #5eead4}
+.suggest b{color:var(--teal)}
+.pkg{display:grid;gap:8px;margin-top:8px}
+.pkg .opt{background:#fff}
+.foot{margin-top:28px;color:var(--muted);font-size:.9rem}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.toc a{text-decoration:none;color:var(--teal);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.88rem;font-weight:600}
+h3{margin:16px 0 6px;font-size:1rem}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <h1>Show Price, History Price &amp; modal Sales History</h1>
+    <p>Ringkasan yang sudah disepakati + beberapa pertanyaan yang masih perlu dipilih. Bahasa untuk end user / PIC Busdev. Mockup referensi sudah dibagikan di Telegram.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="note">
+    <h2>Cara pakai</h2>
+    <p style="margin:0">Baca dulu bagian <b>Sudah disepakati</b>. Lalu jawab pertanyaan bertanda <span class="badge b-ask" style="margin:0">Mohon pilih</span> di Telegram (boleh singkat: “1=A, 2=B”).</p>
+  </div>
+
+  <nav class="toc">
+    <a href="#confirmed">Sudah disepakati</a>
+    <a href="#cards">3 kartu kerja</a>
+    <a href="#pending">Mohon pilih</a>
+    <a href="#effort">Developing / Testing effort</a>
+  </nav>
+
+  <section class="okbox" id="confirmed">
+    <h2>Sudah disepakati (final requirement)</h2>
+
+    <h3>1) Pricelist Product — modal Sales Order History</h3>
+    <ul>
+      <li>Di kolom SKU: kode SKU bisa diklik → muncul modal Sales Order History (ringkasan penjualan + tren).</li>
+      <li>Angka diambil dari <b>order platform &amp; general</b>.</li>
+      <li>Filter periode di modal mengikuti mockup (mis. 7 / 30 / 60 / 90 hari).</li>
+    </ul>
+
+    <h3>2) Show Price (menu report baru — hanya lihat, tidak edit)</h3>
+    <ul>
+      <li>Kolom <b>Stock</b> = ATS yang sama seperti di System Product; jika <b>0</b>, warna teks merah.</li>
+      <li>Kolom <b>Status</b> = Restock Yes / No dari System Product (radio yang sama).</li>
+      <li>Kolom harga kategori (contoh “Shopee Garment SDA”) = kolom dinamis dari <b>Category Price yang Active</b>; bisa banyak kolom seperti di Pricelist.</li>
+      <li><b>Tidak ada</b> kolom Default Price di halaman ini.</li>
+      <li>Sumber data baca dari Pricelist + Category-nya; halaman ini <b>show only</b> (tidak ada trigger edit).</li>
+      <li>Filter tab status mengikuti mockup (Semua / Restock / Tidak Restock).</li>
+    </ul>
+
+    <h3>3) History Price (report khusus riwayat ubah harga)</h3>
+    <ul>
+      <li>Menampilkan harga <b>sebelum</b> diubah dan <b>sesudah</b> diubah (selain audit log biasa).</li>
+      <li>Cakupan kategori: <b>semua Category yang Active</b>.</li>
+      <li><b>Selisih mengikuti mockup:</b> harga naik → angka bertanda + berwarna hijau / primary; harga turun → bertanda − berwarna merah.</li>
+      <li>Urutan kolom di mockup perlu revisi: kolom Date/Time diletakkan <b>setelah</b> kolom “Diubah oleh”.</li>
+      <li>Klik SKU (jika diaktifkan) bisa buka modal sales; klik area lain di baris bisa menuju Show Price (sesuai hint mockup — lihat pertanyaan di bawah).</li>
+    </ul>
+
+    <h3>4) Menu</h3>
+    <ul>
+      <li>Show Price &amp; History Price berada di area report Busdev (kelompok Report Price seperti mockup).</li>
+    </ul>
+  </section>
+
+  <section class="okbox" id="cards">
+    <h2>Cara pecah kartu kerja (sudah diputus tim IT)</h2>
+    <p style="margin:0 0 8px">Supaya tidak saling nahan, dikerjakan sebagai <b>3 kartu terpisah</b>:</p>
+    <div class="pkg">
+      <div class="opt"><strong>Kartu A — Modal Sales Order History</strong><span>Nempeel ke menu <b>Pricelist Product</b> (klik SKU).</span></div>
+      <div class="opt"><strong>Kartu B — Show Price</strong><span>Menu report baru di bawah report Busdev.</span></div>
+      <div class="opt"><strong>Kartu C — History Price</strong><span>Menu report baru di bawah report Busdev.</span></div>
+    </div>
+  </section>
+
+  <div class="section" id="pending">
+    <h2>Mohon pilih</h2>
+    <p>Tiga poin ini masih perlu jawaban Anda sebelum spesifikasi dikunci.</p>
+  </div>
+
+  <article class="card" id="q1">
+    <span class="badge b-ask">Mohon pilih</span>
+    <span class="badge b-mid">Developing effort: sedang</span>
+    <span class="badge b-hard">Testing effort: sedang–berat</span>
+    <p class="q">1. History Price — perubahan harga yang mana yang masuk ke report?</p>
+    <p class="why">Supaya isi report tidak kebanyakan / tidak kurang. Saat ini di Pricelist sudah ada Log Data (audit). Report History Price mau lebih ringkas untuk pantau naik–turun.</p>
+    <div class="opts">
+      <div class="opt"><strong>A. Hanya ubah manual di Pricelist</strong><span>Operator / Admin Price mengubah harga di layar Pricelist.</span></div>
+      <div class="opt"><strong>B. Manual + Sync dari platform</strong><span>Termasuk harga yang berubah karena sinkron.</span></div>
+      <div class="opt"><strong>C. Semua yang mengubah harga final kategori</strong><span>Manual, sync, dan jalur lain yang mengubah harga final (termasuk lewat Update ke Pricelist dari Category, dll.).</span></div>
+      <div class="opt"><strong>D. Lainnya</strong><span>Tolong sebutkan aturan yang diinginkan.</span></div>
+    </div>
+    <div class="suggest"><b>Usulan team IT:</b> mulai dari <b>B</b> (manual + sync) agar report berguna untuk pantau naik–turun harian; bisa diperluas ke C nanti jika perlu.</div>
+  </article>
+
+  <article class="card" id="q2">
+    <span class="badge b-ask">Mohon pilih</span>
+    <span class="badge b-easy">Developing effort: ringan</span>
+    <span class="badge b-easy">Testing effort: ringan</span>
+    <p class="q">2. Kolom Price tier di Show Price</p>
+    <p class="why">Di mockup ada kolom Price tier, tetapi detailnya belum ada. Status sementara: coming soon.</p>
+    <div class="opts">
+      <div class="opt"><strong>A. Tetap tampilkan kolom “Coming soon”</strong><span>Kosong / placeholder, supaya layout sudah siap.</span></div>
+      <div class="opt"><strong>B. Sembunyikan dulu</strong><span>Baru muncul setelah ada penjelasan lengkap dari tim.</span></div>
+    </div>
+    <div class="suggest"><b>Usulan team IT:</b> <b>B</b> — sembunyikan dulu agar tidak membingungkan operator.</div>
+  </article>
+
+  <article class="card" id="q3">
+    <span class="badge b-ask">Mohon pilih</span>
+    <span class="badge b-mid">Developing effort: sedang</span>
+    <span class="badge b-mid">Testing effort: sedang</span>
+    <p class="q">3. Modal Sales Order History muncul di menu mana saja?</p>
+    <p class="why">Kartu kerja modal menempel ke Pricelist Product. Mockup History Price juga menyebut “klik SKU untuk melihat penjualan”.</p>
+    <div class="opts">
+      <div class="opt"><strong>A. Hanya Pricelist Product</strong><span>Sesuai kartu A (klik SKU di Pricelist).</span></div>
+      <div class="opt"><strong>B. Pricelist + Show Price + History Price</strong><span>Klik SKU di ketiga tempat membuka modal yang sama (sesuai hint mockup).</span></div>
+      <div class="opt"><strong>C. Pricelist dulu; Show/History menyusul</strong><span>Modal di report menyusul setelah Pricelist stabil.</span></div>
+    </div>
+    <div class="suggest"><b>Usulan team IT:</b> <b>C</b> agar Pricelist bisa jalan lebih dulu; Show/History tetap bisa pakai modal yang sama belakangan.</div>
+  </article>
+
+  <div class="section" id="effort">
+    <h2>Developing &amp; testing effort (gambaran kasar)</h2>
+    <p>Bukan janji jadwal — hanya untuk diskusi prioritas. Tiga kartu terpisah.</p>
+  </div>
+
+  <article class="card">
+    <div class="opts">
+      <div class="opt"><strong>Kartu A — Modal Sales History di Pricelist</strong><span>Developing effort: <b>sedang</b> · Testing effort: <b>sedang</b></span></div>
+      <div class="opt"><strong>Kartu B — Show Price (report read-only + ATS + Restock + kolom kategori aktif)</strong><span>Developing effort: <b>sedang–berat</b> · Testing effort: <b>sedang–berat</b></span></div>
+      <div class="opt"><strong>Kartu C — History Price (report naik/turun + selisih + filter)</strong><span>Developing effort: <b>sedang</b> · Testing effort: <b>sedang–berat</b> (tergantung jawaban pertanyaan 1)</span></div>
+    </div>
+  </article>
+
+  <div class="askbox">
+    <h2>Yang kami tunggu dari Anda</h2>
+    <ul>
+      <li>Jawaban pertanyaan <b>1, 2, 3</b> (boleh format: 1=A, 2=B, 3=C).</li>
+      <li>Konfirmasi bahwa ringkasan “Sudah disepakati” di atas sudah sesuai harapan.</li>
+      <li>Revisi mockup History Price: pindahkan Date/Time ke setelah “Diubah oleh”.</li>
+    </ul>
+  </div>
+
+  <p class="foot">
+    Versi untuk end user / PIC Busdev · OlshopERP<br>
+    Balas di thread Telegram terkait mockup. Tanpa istilah teknis berat.
+  </p>
+</main>
+</body>
+</html>
