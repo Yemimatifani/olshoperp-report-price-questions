@@ -79,16 +79,20 @@ h3{margin:16px 0 6px;font-size:1rem}
 @media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}}
 .mini{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fafaf9}
 .mini b{display:block;margin-bottom:2px}
+table.def{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+table.def th,table.def td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.def th{background:#f5f5f4}
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="hero-inner">
     <h1>Show Price, History Price &amp; modal Sales History</h1>
-    <p>Jawaban end user sudah masuk (1=B, 2=B, 3=C). Tab <b>Final Requirement</b> = spesifikasi yang dikunci. Tab <b>Questions</b> = arsip pertanyaan + jawaban (tidak dihapus).</p>
+    <p>Jawaban end user (1=B, 2=B, 3=C) + keputusan tambahan IT (POS exclude, dll.) sudah dikunci. Tab <b>Final Requirement</b> · <b>Questions (arsip)</b> · <b>Progress pengerjaan</b> (terpisah).</p>
     <div class="tabs" role="tablist" aria-label="Navigasi dokumen">
       <button class="tab-btn" role="tab" id="tab-final" aria-selected="true" aria-controls="panel-final" type="button">Final Requirement</button>
       <button class="tab-btn" role="tab" id="tab-questions" aria-selected="false" aria-controls="panel-questions" type="button">Questions (arsip)</button>
+      <button class="tab-btn" role="tab" id="tab-progress" aria-selected="false" aria-controls="panel-progress" type="button">Progress pengerjaan</button>
     </div>
   </div>
 </header>
@@ -100,8 +104,9 @@ h3{margin:16px 0 6px;font-size:1rem}
       <h2>Status</h2>
       <ul>
         <li>Final requirement dikunci dari mockup Gemini + klarifikasi + jawaban end user (1=B, 2=B, 3=C).</li>
-        <li>Pengerjaan dipecah <b>3 kartu terpisah</b> (tidak saling nahan).</li>
-        <li>Detail pertanyaan lama tetap ada di tab <b>Questions (arsip)</b>.</li>
+        <li>Gap implementasi dikunci lewat <b>usulan team IT</b> (disetujui Yemima) — termasuk <b>POS tetap exclude</b>.</li>
+        <li>Pengerjaan: <b>ETM-18011</b> · <b>ETM-18012</b> · <b>ETM-18014</b> (3 kartu terpisah).</li>
+        <li>Progress card ada di tab <b>Progress pengerjaan</b> (bukan di tab Final).</li>
       </ul>
     </div>
 
@@ -134,7 +139,9 @@ h3{margin:16px 0 6px;font-size:1rem}
         <h4>Sumber angka</h4>
         <ul>
           <li>Dari <b>order platform</b> dan <b>order general</b>.</li>
-          <li>Metrik yang ditampilkan mengikuti mockup: Total Sales, Total qty terjual, Price Per Unit, plus tren harian.</li>
+          <li>Metrik mengikuti mockup: Total Sales, Total qty terjual, Price Per Unit, plus tren harian.</li>
+          <li><b>Usulan IT (dikunci):</b> hanya order yang dihitung sebagai penjualan (Approved / Completed / setara). <b>Exclude</b> Draft, Cancelled, Void.</li>
+          <li><b>Default buka modal:</b> periode <b>7 hari</b>; filter toko <b>All toko</b>.</li>
         </ul>
 
         <h4>Ruang lingkup fase</h4>
@@ -166,9 +173,10 @@ h3{margin:16px 0 6px;font-size:1rem}
         <h4>Kolom &amp; aturan</h4>
         <ul>
           <li><b>SKU</b> — ditampilkan; klik untuk modal sales <b>belum wajib di fase 1</b> (menyusul setelah Kartu A stabil, jawaban 3=C). Boleh tetap styled sebagai link nanti.</li>
-          <li><b>Stock</b> = ATS yang sama seperti di <b>System Product</b>. Jika nilai <b>0</b>, warna teks <b>merah</b>.</li>
+          <li><b>Stock</b> = ATS yang sama seperti di <b>System Product</b> (tanpa filter gudang di report ini). Jika nilai <b>0</b>, warna teks <b>merah</b>.</li>
           <li><b>Status</b> = Restock Yes / No dari System Product (sumber sama dengan radio Restock di master produk).</li>
-          <li><b>Kolom kategori dinamis</b> (contoh: “Shopee Garment SDA”) = semua <b>Category Price yang Active</b>; bisa banyak kolom (multi), sama konsepnya dengan Pricelist.</li>
+          <li><b>Kolom kategori dinamis</b> = Category Price <b>Active</b>; bisa banyak kolom (multi), sama konsep Pricelist.</li>
+          <li><b>POS exclude:</b> Category / jalur POS <b>tidak</b> ditampilkan di kolom report (belum sounding ke end user).</li>
           <li><b>Tidak ada</b> kolom Default Price di Show Price.</li>
           <li>Sumber data harga: baca dari <b>Pricelist + Category</b>-nya (bukan input baru di report).</li>
           <li><b>Price tier:</b> kolom <b>disembunyikan</b> sampai ada spesifikasi lanjut (jawaban end user <b>2 = B</b>). Tidak ditampilkan “Coming soon”.</li>
@@ -202,7 +210,8 @@ h3{margin:16px 0 6px;font-size:1rem}
         <h4>Event yang masuk report</h4>
         <ul>
           <li>Mencatat perubahan dari <b>ubah manual di Pricelist</b> <b>dan</b> <b>Sync dari platform</b> (jawaban end user <b>1 = B</b>).</li>
-          <li>Cakupan kategori: <b>semua Category yang Active</b>.</li>
+          <li><b>Usulan IT (dikunci):</b> satu baris per perubahan pada <b>Default Price</b> (jika berubah) <b>dan</b> tiap <b>Category Price Active</b> yang berubah (SKU × kolom harga × event).</li>
+          <li><b>POS exclude:</b> perubahan harga kategori/jalur POS <b>tidak</b> masuk History Price.</li>
         </ul>
 
         <h4>Kolom &amp; tampilan</h4>
@@ -218,6 +227,7 @@ h3{margin:16px 0 6px;font-size:1rem}
         <h4>Filter</h4>
         <ul>
           <li>Tab mengikuti mockup: <b>Semua</b> / <b>Naik</b> / <b>Turun</b> (dengan jumlah bila tersedia).</li>
+          <li><b>Usulan IT (dikunci):</b> ada filter tanggal; default <b>30 hari terakhir</b>; pagination seperti report lain.</li>
         </ul>
 
         <h4>Developing / Testing effort (kasar)</h4>
@@ -232,12 +242,14 @@ h3{margin:16px 0 6px;font-size:1rem}
       <h2>Checklist keputusan yang sudah dikunci</h2>
       <ul>
         <li>Selisih &amp; warna: ikut mockup (bukan rumus yang membuat naik jadi minus).</li>
-        <li>Category di report: semua yang <b>Active</b>.</li>
-        <li>ATS: sama dengan yang tampil di System Product.</li>
-        <li>History Price events: <b>manual + sync</b> (1=B).</li>
+        <li>Category di report: Active, <b>kecuali POS</b> (POS exclude).</li>
+        <li>ATS: sama System Product; tanpa filter gudang di Show Price.</li>
+        <li>History Price events: <b>manual + sync</b> (1=B); baris = Default Price + Category Active (non-POS).</li>
+        <li>History default filter tanggal: <b>30 hari</b> + pagination.</li>
         <li>Price tier: <b>sembunyikan</b> dulu (2=B).</li>
         <li>Modal sales: <b>Pricelist dulu</b>; Show/History menyusul (3=C).</li>
-        <li>3 kartu Jira / kerja terpisah: Modal Pricelist · Show Price · History Price.</li>
+        <li>Modal default: periode <b>7 hari</b>, toko <b>All</b>; order Approved/Completed (exclude Draft/Cancelled/Void).</li>
+        <li>3 kartu: ETM-18011 · ETM-18012 · ETM-18014.</li>
       </ul>
     </div>
   </section>
@@ -328,31 +340,58 @@ h3{margin:16px 0 6px;font-size:1rem}
     </article>
   </section>
 
+  <!-- ===================== PROGRESS ===================== -->
+  <section class="panel" id="panel-progress" role="tabpanel" aria-labelledby="tab-progress" hidden>
+    <div class="note" id="progress">
+      <h2>Progress pengerjaan (update wajib saat screening / Done card)</h2>
+      <p style="margin:0 0 10px">Tracker Show Price / History Price / Modal Sales History. Setiap card terkait <b>wajib</b> melampirkan URL ini. Saat Hazel / agent screening atau Done, <b>update baris</b> di tabel (status + catatan + tanggal WIB). Spesifikasi tetap di tab Final Requirement. Request ID beda per card (submit terpisah).</p>
+      <table class="def">
+        <thead><tr><th>Card</th><th>Jira</th><th>Request ID</th><th>Scope</th><th>Status</th><th>Catatan / last update</th></tr></thead>
+        <tbody>
+          <tr><td><b>A — Modal Sales History</b></td><td>ETM-18011</td><td>reczz28h2Gzh2OlL</td><td>Modal klik SKU di Pricelist Product (fase 1)</td><td>Not started</td><td>Desc FR dikunci 2026-12-07</td></tr>
+          <tr><td><b>B — Show Price</b></td><td>ETM-18012</td><td>reczz28h2HIndjeY</td><td>Menu report Show Price read-only (+ ATS/Restock, Category Active non-POS)</td><td>Not started</td><td>Desc FR dikunci 2026-12-07</td></tr>
+          <tr><td><b>C — History Price</b></td><td>ETM-18014</td><td>reczz28h2HuvdVh3</td><td>Report riwayat ubah harga manual + sync (non-POS)</td><td>Not started</td><td>Desc FR dikunci 2026-12-07</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin:10px 0 0">Status: Not started · In progress · QA Review · Done · Blocked · Failed. Repo Pages: <code>Yemimatifani/olshoperp-report-price-questions</code> → push <code>main</code>.</p>
+    </div>
+    <div class="okbox">
+      <h2>Cara update (agent / Hazel)</h2>
+      <ul>
+        <li>Tab ini <b>terpisah</b> dari Final Requirement — jejak pengerjaan &amp; screening.</li>
+        <li>Boleh tambah baris untuk <b>Error</b>, <b>Test Case</b>, atau Relates terkait paket ini (jangan timpa FR).</li>
+        <li>Saat screening QA Review / Done: update Status + Catatan + tanggal WIB, commit &amp; push.</li>
+      </ul>
+    </div>
+    <p class="muted">Live: <a href="https://yemimatifani.github.io/olshoperp-report-price-questions/?v=progress1#progress">yemimatifani.github.io/olshoperp-report-price-questions</a></p>
+  </section>
+
   <p class="foot">
-    Artifact OlshopERP · URL ini tetap dipakai untuk Final Requirement + arsip Questions<br>
-    Jawaban end user: 1=B · 2=B · 3=C
+    Artifact OlshopERP · Final Requirement + Questions + Progress · v=progress1<br>
+    Jawaban end user: 1=B · 2=B · 3=C · POS exclude · gap lain = usulan IT
   </p>
 </main>
 
 <script>
 (function () {
   const tabs = [
-    { btn: document.getElementById('tab-final'), panel: document.getElementById('panel-final') },
-    { btn: document.getElementById('tab-questions'), panel: document.getElementById('panel-questions') },
+    { btn: document.getElementById('tab-final'), panel: document.getElementById('panel-final'), hash: '#final' },
+    { btn: document.getElementById('tab-questions'), panel: document.getElementById('panel-questions'), hash: '#questions' },
+    { btn: document.getElementById('tab-progress'), panel: document.getElementById('panel-progress'), hash: '#progress' },
   ];
   function activate(target) {
-    tabs.forEach(({ btn, panel }) => {
+    tabs.forEach(({ btn, panel, hash }) => {
       const on = btn === target;
       btn.setAttribute('aria-selected', on ? 'true' : 'false');
       panel.classList.toggle('active', on);
       panel.hidden = !on;
+      if (on) history.replaceState(null, '', hash);
     });
-    const hash = target.id === 'tab-questions' ? '#questions' : '#final';
-    if (location.hash !== hash) history.replaceState(null, '', hash);
   }
   tabs.forEach(({ btn }) => btn.addEventListener('click', () => activate(btn)));
-  if (location.hash === '#questions') activate(document.getElementById('tab-questions'));
-  else activate(document.getElementById('tab-final'));
+  const map = { '#questions': 'tab-questions', '#progress': 'tab-progress' };
+  const id = map[location.hash] || 'tab-final';
+  activate(document.getElementById(id));
 })();
 </script>
 </body>
